@@ -2,6 +2,8 @@
 
 **The attacker buries a user in spam, calls them on Teams as "IT Support" to fix it, and gets them to open Quick Assist. Ten minutes later they are running commands on your network.**
 
+On the device: [Live Response actions for each step](live-response.md#teams-vishing-and-helpdesk-impersonation).
+
 ---
 
 ## When to use this playbook
@@ -1633,7 +1635,7 @@ union isfuzzy=true
 |---|---|---|---|
 | Block the external domain in Teams | Teams admin centre → External access → block domain; or `Set-CsTenantFederationConfiguration -BlockedDomains`. Defender for Office 365 Tenant Allow/Block List can also block Teams domains // VERIFY in your tenant | SOC lead; Teams admin executes | Yes |
 | Isolate the device | Defender for Endpoint → Isolate device (selective isolation keeps Outlook/Teams if needed) | SOC on-call (workstation); service owner (server) | Yes |
-| Collect evidence | Investigation package; Live Response `getfile` (up to 3 GB) for payloads, `rclone.conf`, RMM logs | SOC | — |
+| Collect evidence | Investigation package; Live Response `getfile` (up to 3 GB) for payloads, `rclone.conf`, RMM logs — or the triage script, which copies the RMM logs ([Live Response](live-response.md#teams-vishing-and-helpdesk-impersonation)) | SOC | — |
 | Revoke the user's sessions and reset the password | Entra → user → Revoke sessions; reset password. Revoke **before** reset | SOC lead; identity team executes | Revoke: yes (user signs in again). Reset: user impact |
 | Remove MFA methods added during the incident | Entra → user → Authentication methods | Identity team | Yes |
 | Remove unapproved RMM tools | Live Response `remediate` or Intune uninstall; then block their hashes and relay domains | Endpoint team, after evidence collection | **No** — collect logs first |

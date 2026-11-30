@@ -2,7 +2,7 @@
 
 **Use when** a device code alert fires (DC-01 to DC-15), a user reports entering a code at `microsoft.com/devicelogin` for someone else, or a hunt finds a device code sign-in nobody can explain.
 
-Companion documents: [threat overview and TTPs](devicecode-ttps.md) · [detections](../detections/device-code/README.md) · [coverage matrix](devicecode-coverage.md) · [review of the previous version](devicecode-review.md).
+Companion documents: [threat overview and TTPs](devicecode-ttps.md) · [detections](../detections/device-code/README.md) · [coverage matrix](devicecode-coverage.md) · [review of the previous version](devicecode-review.md) · [Live Response](live-response.md#device-code-phishing) (rarely needed).
 
 ---
 

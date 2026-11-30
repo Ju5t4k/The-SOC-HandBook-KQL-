@@ -2,6 +2,7 @@
 
 **Use when** an alert, a user report or a threat-intel hit points at ClickFix (fake CAPTCHA / "fix this error" pages).
 **Goal:** prove the paste, find the payload, decide whether credentials left with it.
+**On the device:** [Live Response actions for each step](live-response.md#clickfix).
 
 | Step | Query |
 |---|---|
@@ -190,7 +191,7 @@ One device is an incident; fifteen in an hour is a campaign. A device with an un
 
 ## Contain
 
-1. **Isolate the device.** Don't shut it down.
+1. **Isolate the device.** Don't shut it down. Then collect with [Live Response](live-response.md#clickfix) before anything is removed.
 2. **Revoke the user's sessions** — a password reset alone leaves stolen tokens working.
 3. Reset the password; re-register MFA if methods changed.
 4. Remove remote access tools and block them by hash.

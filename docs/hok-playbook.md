@@ -2,6 +2,7 @@
 
 **Use when** a person, not just malware, is operating inside the estate: logged on, typing commands, moving between machines.
 **Goal:** contain if they are active, reconstruct what they did, collect every IOC and IOA, and write the root cause.
+**On the device:** [Live Response actions for each step](live-response.md#hands-on-keyboard-intrusion).
 
 New to this? Work the steps in order. Experienced? The [step overview](#step-overview) is the method on one screen.
 
@@ -152,7 +153,7 @@ If active, **isolate first** — the device stays connected to Defender, so ever
    | `Users and Groups` | 6 |
    | `Security event log` | 3 |
 
-3. **Live Response** for more: `connections`, `processes`, `persistence`, `scheduledtasks`, `services`, `startupfolders`, `registry`, `findfile`, `fileinfo`, `getfile <path>` (up to 3 GB), `run <script>` (not on restricted-mode devices).
+3. **Live Response** for more: `connections`, `processes`, `persistence`, `scheduledtasks`, `services`, `startupfolders`, `registry`, `findfile`, `fileinfo`, `getfile <path>` (up to 3 GB), `run <script>` (not on restricted-mode devices). The [Live Response field guide](live-response.md#hands-on-keyboard-intrusion) has the sequence and a triage script.
 4. **Export the device timeline** — 7 days per export. Flag the events you rely on.
 5. **Accounts:** disable now if in active use; otherwise hold until step 5 has found them all. (*Contain user* is applied only by automatic attack disruption.)
 6. **Unmanaged devices** the operator uses: *Contain device* makes every onboarded device refuse their traffic.
@@ -390,7 +391,7 @@ When the register is complete, do it all at once:
 | Device timeline | Events with ATT&CK techniques, flags, process trees. Kept 90 days by default (longer than Advanced Hunting) | 2 |
 | Device overview | Logged-on users, internet-facing tag, missing patches | 0, 11 |
 | Investigation package | Current state snapshot | 1 |
-| Live Response | Remote shell | 1, 6 |
+| [Live Response](live-response.md) | Remote shell | 1, 3, 6, 7, 8 |
 | File page | Global prevalence, signer, deep analysis | 9 |
 | User page | Defender for Identity activity, lateral movement paths | 5 |
 | IP / URL pages | Everywhere it appears | 10 |

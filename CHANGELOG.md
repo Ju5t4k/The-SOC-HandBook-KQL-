@@ -2,6 +2,21 @@
 
 Notable changes to the handbook. Newest first. Dates are when the change was written; nothing listed here has been run against a live workspace unless it says so.
 
+## 2026-11-30 — Live Response field guide
+
+### Added
+
+- **[`docs/live-response.md`](docs/live-response.md)**: what to do in Defender for Endpoint Live Response during an investigation. Covers set-up and permissions, every command and what it is for, a standard collection order for Windows, Linux and macOS, per-playbook actions linked to each playbook step, remediation order, the API for running at scale, evidence handling and limits.
+- **[`live-response/`](live-response/README.md)**: library scripts.
+  - `Collect-WindowsTriage.ps1` collects one zip, including per-user registry state that Live Response's `HKEY_CURRENT_USER` can't see.
+  - `Remove-UserRegistryValue.ps1` removes a user-hive persistence value, which `remediate` doesn't support. It takes a backup first and dry-runs by default.
+  - `collect-linux-triage.sh` is for web servers and Linux intrusions.
+- CI parses the scripts: the PowerShell parser for `.ps1`, `bash -n` for `.sh`.
+
+### Changed
+
+- Every playbook links to its Live Response section. ClickFix, attachment, HOK, Teams vishing and web RCE also link from the step where they already mentioned Live Response.
+
 ## 2026-10-30 — Device code phishing rebuild
 
 ### Added

@@ -2,6 +2,7 @@
 
 **Use when** a web server running PHP, Node.js or Bun shows exploit attempts, crashes, or a web process doing something it never does.
 **Goal:** find which servers are exposed, decide if one was exploited, and if so hand it to the hands-on-keyboard playbook with a start time.
+**On the device:** [Live Response actions for each step, Linux and IIS](live-response.md#php2shell-and-node2shell).
 
 | Step | Query |
 |---|---|
@@ -161,7 +162,7 @@ Web servers hold secrets: database passwords, API keys, cloud credentials in `.e
 ## Contain
 
 1. **Take the server out of service:** remove it from the load balancer pool, or isolate it in Defender. Isolation cuts the site; pool removal keeps the box reachable for collection.
-2. Collect before changing anything: investigation package, or Live Response `getfile` on the web shell, temp files and web server logs.
+2. Collect before changing anything: investigation package, or Live Response `getfile` on the web shell, temp files and web server logs. The [Linux triage script](live-response.md#php2shell-and-node2shell) gathers all of it in one archive.
 3. Patch, then **restart every worker**.
 4. Remove web shells, cron entries, SSH keys and units found in step 4.
 5. **Rotate every secret the web app could read:** database, API keys, storage keys, service principal secrets.

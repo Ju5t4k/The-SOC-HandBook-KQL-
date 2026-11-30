@@ -2,6 +2,7 @@
 
 **Use when** a mailbox rule, a forwarding address, a supplier complaint or a finance query points at BEC.
 **Goal:** establish how they got in, what they read, what they sent, and what is still set.
+**On the device:** [when Live Response helps, and when it can't](live-response.md#business-email-compromise).
 
 | Step | Query |
 |---|---|

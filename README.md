@@ -12,12 +12,17 @@ queries/      investigation queries — see queries/README.md for the index
 detections/   scheduled Sentinel rules and hunting queries, with Defender XDR
               variants — see detections/README.md
 docs/         playbooks and reference
+live-response/  scripts for the Defender Live Response library
 tools/        the checks CI runs: KQL lint and detection rule checks
 ```
 
 See [CHANGELOG.md](CHANGELOG.md) for what changed recently.
 
 ### Playbooks
+
+Every playbook links to the [Live Response field guide](docs/live-response.md):
+what to run on the device at each step, what bad looks like, and how to
+remove what you find without destroying the evidence.
 
 - [ClickFix](docs/clickfix-playbook.md) — fake-CAPTCHA paste-and-run. Eight
   steps from the paste to the reimage decision.
@@ -59,6 +64,9 @@ CI runs these on every push. Run them before you commit:
 python3 tools/lint_kql.py queries detections
 python3 tools/check_rules.py          # needs pyyaml
 ```
+
+CI also parses the Live Response scripts (PowerShell parser for `.ps1`,
+`bash -n` for `.sh`).
 
 ## Licence
 

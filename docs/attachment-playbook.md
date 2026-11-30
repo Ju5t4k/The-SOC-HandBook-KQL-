@@ -2,6 +2,7 @@
 
 **Use when** a detonation verdict, a user report or a threat-intel hit points at an attachment.
 **Goal:** who got it, whether it reached a device, whether it ran.
+**On the device:** [Live Response actions for each step](live-response.md#malicious-attachment).
 
 | Step | Query |
 |---|---|
@@ -97,7 +98,7 @@ Compare `DeliveryLocation` with `LatestDeliveryLocation`, then read `5-Post deli
 
 ### 5. Endpoint impact
 
-From `6-On disk` and `7-Executed`: which devices, which `FolderPath`, `FileOriginUrl`, and the command line.
+From `6-On disk` and `7-Executed`: which devices, which `FolderPath`, `FileOriginUrl`, and the command line. To collect the file or see what it left running, use [Live Response](live-response.md#malicious-attachment).
 
 If it ran, run [`hok.kql`](../queries/hok.kql) and [`clickfix-impact.kql`](../queries/clickfix-impact.kql) on the device from the execution time — they cover what any payload does next, however it arrived.
 
